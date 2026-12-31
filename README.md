@@ -36,6 +36,8 @@ Planned, and off by default when built: joining and submitting for you. See also
 [Troubleshooting](docs/troubleshooting.md) | [Questions](FAQ.md) | [Security](SECURITY.md) |
 [Contributing](CONTRIBUTING.md)
 
+**Keys:** none needed. [Which keys the other projects use](https://github.com/channelcrew/channelcrew-core/blob/main/docs/keys/README.md).
+
 Built on the [shared core](https://github.com/channelcrew/channelcrew-core); add the other projects any time, such as
 [channelcrew-clips](https://github.com/channelcrew/channelcrew-clips), which makes the clips. This project is not affiliated with
 Content Rewards.
