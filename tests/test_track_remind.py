@@ -1,5 +1,5 @@
 import pytest
-from conftest import A, B, campaign_page
+from conftest import A, B, campaign_page, card
 
 from channelcrew_campaigns import cli, store
 from channelcrew_campaigns.reminder import countdown
@@ -87,3 +87,13 @@ def test_commands(tmp_path, monkeypatch, capsys):
     assert cli.main(["remind", POST, "--campaign", A]) == 0
     assert cli.main(["result", POST, "approved"]) == 0 and cli.main(["posts"]) == 0
     assert "approved" in capsys.readouterr().out
+
+
+def test_scan_shows_every_platform_the_user_has(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("CHANNELCREW_HOME", str(tmp_path))
+    monkeypatch.setattr(cli.Site, "discover", lambda self: card(A, "Game", "$0 / $5K"))
+    monkeypatch.setattr(cli.Site, "campaign", lambda self, cid: campaign_page())
+    assert cli.main(["scan", "--platform", "youtube", "--platform", "instagram"]) == 0
+    out = capsys.readouterr().out
+    assert "youtube: $2.00 per 1K, pays from 500 views" in out and "instagram: not paid" in out
+    assert "tiktok:" not in out

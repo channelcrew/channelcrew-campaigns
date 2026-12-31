@@ -11,7 +11,7 @@ from channelcrew_core.db import DB
 from channelcrew_core.locks import lock
 
 from . import __version__, store
-from .finder import DEFAULTS, best_rate, rank, refresh, scan
+from .finder import DEFAULTS, rank, refresh, scan
 from .page import PLATFORMS, campaign_id
 from .reminder import WINDOW, countdown
 from .site import SITE, Site, SiteError, link
@@ -19,6 +19,21 @@ from .site import SITE, Site, SiteError, link
 
 def _usd(value: float | None) -> str:
     return "not shown" if value is None else f"${value:,.0f}"
+
+
+def _pay(c: dict, platforms: list[str]) -> str:
+    """One line for every platform the user posts to, including the ones that pay nothing."""
+    if not c["rates"]:
+        return f"   {c['kind']}, on {', '.join(p for p in platforms if p in c['platforms'])}"
+    lines = []
+    for platform in platforms:
+        r = c["rates"].get(platform)
+        if not r or r["min_views"] is None:
+            lines.append(f"   {platform}: not paid")
+        else:
+            lines.append(f"   {platform}: {'up to ' if r['varies'] else ''}${r['rate']:.2f} per 1K, pays from "
+                         f"{'at least ' if r['varies'] else ''}{r['min_views']:,} views")
+    return "\n".join(lines)
 
 
 def _scan(args, cfg, db) -> None:
@@ -40,10 +55,7 @@ def _scan(args, cfg, db) -> None:
     if not ranked:
         print("No paying campaign fits right now. Try other words, --all, or another day.")
     for n, c in enumerate(ranked[:args.limit], 1):
-        best = best_rate(c, platforms)
-        pay = (f"{'up to ' if best['varies'] else ''}${best['rate']:.2f} per 1K on {best['platform']}, "
-               f"pays from {'at least ' if best['varies'] else ''}{best['min_views']:,} views") if best else c["kind"]
-        print(f"\n{n}. {c['title']}  [{c['category']}]\n   {pay}\n   Budget left: {_usd(c['left'])}"
+        print(f"\n{n}. {c['title']}  [{c['category']}]\n{_pay(c, platforms)}\n   Budget left: {_usd(c['left'])}"
               f"  |  Clippers: {'not shown' if c['clippers'] is None else c['clippers']}")
         if c["only_countries"]:
             print(f"   Only pays for: {', '.join(c['only_countries'])}")
