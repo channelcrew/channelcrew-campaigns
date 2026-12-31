@@ -9,4 +9,4 @@
   viewer's country, you may need many more views.
 - **Days left is an estimate** from recent spending, and needs two readings at least 6 hours apart.
 - **The reminder must stay open** in its window. If the computer sleeps, alerts wait until it wakes.
-- **Tested on Linux only so far.** Windows and macOS are not tested yet.
+- **macOS is untested.** On Windows only the automatic tests have run.

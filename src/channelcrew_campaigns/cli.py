@@ -69,6 +69,9 @@ def _show(args, cfg, db) -> None:
     print(f"{c['title']}\n{link(c['id'])}\n\nStatus: {c['status']}  |  {c['category']}  |  {c['kind']}\n"
           f"Budget left: {_usd(c['left'])} of {_usd(c['total'])}\nPlatforms: {', '.join(c['platforms'])}")
     for platform, r in c["rates"].items():
+        if r["min_views"] is None:
+            print(f"  {platform}: not paid")
+            continue
         cap = f", at most ${r['max_payout']:,.0f} per clip" if r["max_payout"] else ""
         print(f"  {platform}: {'up to ' if r['varies'] else ''}${r['rate']:.2f} per 1K views, pays from "
               f"{'at least ' if r['varies'] else ''}{r['min_views']:,} views{cap}")

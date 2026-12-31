@@ -3,7 +3,9 @@
 Finds open Content Rewards clipping campaigns, ranks them by how soon they start paying, watches their
 budgets, and reminds you to submit a post before the 30 minutes are over.
 
-**Read [WARNINGS.md](WARNINGS.md) first.** Status: early development, not released.
+**Read [WARNINGS.md](WARNINGS.md) first.** Status: early version. It works, but expect rough edges.
+
+Start here: [set it up](docs/setup.md).
 
 It reads the public campaign pages only. It never signs in, joins a campaign or submits a post: you do
 that on the site yourself.
@@ -31,15 +33,10 @@ campaigns:
 Planned, and off by default when built: joining and submitting for you. See also
 [LIMITATIONS.md](LIMITATIONS.md).
 
-Built on the shared core; add the other projects any time. This project is not affiliated with
+[Troubleshooting](docs/troubleshooting.md) | [Questions](FAQ.md) | [Security](SECURITY.md) |
+[Contributing](CONTRIBUTING.md)
+
+Built on the [shared core](https://github.com/channelcrew/channelcrew-core); add the other projects any time. This project is not affiliated with
 Content Rewards.
-
-## Development
-
-With `channelcrew-core` in the folder next to this one:
-
-    python -m venv .venv
-    .venv/bin/pip install -e ../channelcrew-core -e ".[dev]"      # Windows: .venv\Scripts\pip
-    .venv/bin/python -m pytest
 
 Licence: MIT.
